@@ -98,6 +98,7 @@ describe("timeline", () => {
 describe("redact", () => {
   test("emails, long numbers and URL tokens", () => {
     assert.equal(redact("mail ada@example.com"), "mail <email>");
+    assert.equal(redact('click div "Team Active Members Ada You • ada.lovelace@gma"'), 'click div "Team Active Members Ada You • <email>"');
     assert.equal(redact("call +33 6 12 34 56 78"), "call <number>");
     assert.equal(redact("https://app.example.com/claim/aigq_o8Y6vlFEVYH4JzgfQG5Y"), "https://app.example.com/claim/<token>");
     assert.equal(redact("/login?next=%2F&token=abc123"), "/login?next=%2F&token=<token>");
