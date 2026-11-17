@@ -55,13 +55,14 @@ describe("decision model triage", () => {
 
   test("recognises decision models by id, and passes other decision models through", async () => {
     assert.ok(isDecisionModel("typesafe/jev-1.13"));
-    assert.ok(isDecisionModel("inception/mercury-decide"));
-    assert.ok(isDecisionModel("inception/mercury-decide:free"));
+    assert.ok(isDecisionModel("typesafe/jev-1.14"));
+    assert.ok(isDecisionModel("vendor/custom-decide"));
+    assert.ok(isDecisionModel("vendor/custom-decide:free"));
     assert.ok(!isDecisionModel("inception/mercury-2.5"));
     assert.ok(!isDecisionModel("openai/gpt-6-luna"));
     let model;
     const complete = createJevCompleter({ apiKey: "k", fetch: async (_u, init) => ((model = JSON.parse(init.body).model), reply({ worth: { noul: 0.9 } })) });
-    await triage([timeline()], { product: "A SaaS.", complete, model: "inception/mercury-decide:free" });
-    assert.equal(model, "inception/mercury-decide:free");
+    await triage([timeline()], { product: "A SaaS.", complete, model: "typesafe/jev-1.14" });
+    assert.equal(model, "typesafe/jev-1.14");
   });
 });

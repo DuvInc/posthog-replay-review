@@ -112,7 +112,7 @@ Set them in `replays.config.json` (`triageModel`, `analysisModel`) or with
 
 | Step | Default | What it is | Alternatives |
 | :--- | :--- | :--- | :--- |
-| Triage: is this session worth a look? | `typesafe/jev-1.13` | a decision model: typed yes/no questions, a probability back, one call per session | another decision model such as `inception/mercury-decide`, or a chat model with a JSON schema |
+| Triage: is this session worth a look? | `typesafe/jev-1.13` | a decision model: typed yes/no questions, a probability back, one call per session | another decision model such as `typesafe/jev-1.14`, or a chat model with a JSON schema |
 | Analysis: what happened, what to fix | `openai/gpt-6-luna` on the flex tier | a cheap chat model, half price on flex | any chat model that takes a JSON schema |
 
 ### Using another analysis model
@@ -164,21 +164,19 @@ OpenRouter's decisions endpoint, and asks six questions: worth a closer look,
 and one per category (blocked by price, UX friction, bug, confusion, unexpected
 use). A session is kept above 0.5, and you get a number to sort by.
 
-The default is TypeSafe's jev. **Any other decision model on the same endpoint
-works by changing one value**, for example Inception's Mercury Decide, which
-also has a free, rate-limited variant for pilots:
+The default is TypeSafe's jev (`typesafe/jev-1.13`). **Any other decision model on the same endpoint
+works by changing one value**:
 
 ```json
-{ "triageModel": "inception/mercury-decide" }
+{ "triageModel": "typesafe/jev-1.14" }
 ```
 
-A chat model with a strict JSON schema (`inception/mercury-2.5`, through
-`lib/llm.mjs`) works too, and is the only kind that also names the key lines of
+A chat model with a strict JSON schema (`lib/llm.mjs`) works too, and is the only kind that also names the key lines of
 each session.
 
-Measured on the same 10 sessions (2026-10-20):
+Historical measurement on the same 10 sessions (2026-10-20; Inception's Mercury models have since been discontinued):
 
-| | jev 1.13 (default) | Mercury Decide | Mercury 2.5 (chat) |
+| | jev 1.13 (default) | Mercury Decide (discontinued) | Mercury 2.5 (chat, discontinued) |
 | :--- | :--- | :--- | :--- |
 | Cost for 10 sessions | $0.0009 | free variant used; ~$0.0003 at the listed $0.02 per 1M input | ~$0.0010, at an 80% promotional discount |
 | Time for 10, five at a time | 1.5 s | 1.6 s | |
@@ -187,12 +185,11 @@ Measured on the same 10 sessions (2026-10-20):
 | A likely false positive (the person's own instruction in another language) | kept (0.65) | dropped (0.08) | dropped |
 | 2 sessions with too little activity | dropped | dropped | dropped |
 
-On this sample Mercury Decide sorted best and costs least; jev, the default,
-keeps a little more. Ten sessions is a pilot, not a benchmark: run
+Ten sessions is a pilot, not a benchmark: run
 `triage --dry-run` and a pilot of ten on your own sessions before choosing.
 
 **One threshold per model.** Decision models do not share a probability scale,
-so 0.5 on jev and 0.5 on Mercury Decide are not the same cut. A session is kept
+so 0.5 on two different models is not the same cut. A session is kept
 at 0.5 by default; if you switch models, look at the probabilities of a pilot
 and set `"triageThreshold"` in the config to the value that keeps the sessions
 you would have wanted to read.

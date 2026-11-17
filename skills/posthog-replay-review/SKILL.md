@@ -49,8 +49,7 @@ description: Review a product's PostHog session replays to find why people leave
    ```
    The default is a decision model, jev 1.13: a probability per session, no key
    lines, $0.0009 for 10 sessions on a pilot. Another decision model works by
-   changing `triageModel`, such as `inception/mercury-decide` (best sort and
-   cheapest on the same pilot; `:free` for a no-cost test). A chat model with a
+   changing `triageModel` (such as `typesafe/jev-1.14`). A chat model with a
    strict schema (`inception/mercury-2.5`) also names key lines. Probability
    scales differ between models: after switching, set `triageThreshold` from a
    pilot instead of keeping 0.5.
