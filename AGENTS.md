@@ -37,6 +37,7 @@ There are no dependencies. Node 22.18 or newer.
 | `demo/player.html` | the template `replays player` fills, to look at one session |
 | `examples/replays.config.example.json` | a config for an invented product |
 | `test/` | no network, no key, no cost. `fixtures.mjs` is an invented recording |
+| `test/eval-models.mjs` | paid, never run by `npm test`: decision models compared on ten labelled timelines (`eval-cases.mjs`, invented) |
 | `skills/posthog-replay-review/SKILL.md` | the procedure, as a skill |
 
 ## Commands

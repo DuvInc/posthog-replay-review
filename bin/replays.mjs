@@ -192,7 +192,7 @@ async function runStage(stage) {
   const dryRun = Boolean(args["dry-run"]);
   const complete = createCompleter();
   // Triage defaults to a decision model (jev); another decision model (such as
-  // "typesafe/jev-1.14") uses the same endpoint, and a chat model goes
+  // "typesafe/jev-1.13") uses the same endpoint, and a chat model goes
   // through lib/llm.mjs. Analysis always needs a chat model.
   const triageModel = args["triage-model"] ?? config.triageModel ?? REVIEW_DEFAULTS.triageModel;
   const triageComplete = isDecisionModel(triageModel)
