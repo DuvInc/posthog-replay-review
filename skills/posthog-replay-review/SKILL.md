@@ -47,9 +47,9 @@ description: Review a product's PostHog session replays to find why people leave
    node bin/replays.mjs triage --dry-run
    node bin/replays.mjs triage --max-usd 0.01
    ```
-   The default is a decision model, jev 1.13: a probability per session, no key
-   lines, $0.0009 for 10 sessions on a pilot. Another decision model works by
-   changing `triageModel` (such as `typesafe/jev-1.14`). A chat model with a
+   The default is a decision model, jev 1.14: a probability per session, no key
+   lines, about $0.0005 for 10 sessions on a pilot. Another decision model works by
+   changing `triageModel` (such as `typesafe/jev-1.13`). A chat model with a
    strict schema (`inception/mercury-2.5`) also names key lines. Probability
    scales differ between models: after switching, set `triageThreshold` from a
    pilot instead of keeping 0.5.

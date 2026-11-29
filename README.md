@@ -112,7 +112,7 @@ Set them in `replays.config.json` (`triageModel`, `analysisModel`) or with
 
 | Step | Default | What it is | Alternatives |
 | :--- | :--- | :--- | :--- |
-| Triage: is this session worth a look? | `typesafe/jev-1.13` | a decision model: typed yes/no questions, a probability back, one call per session | another decision model such as `typesafe/jev-1.14`, or a chat model with a JSON schema |
+| Triage: is this session worth a look? | `typesafe/jev-1.14` | a decision model: typed yes/no questions, a probability back, one call per session | another decision model such as `typesafe/jev-1.13`, or a chat model with a JSON schema |
 | Analysis: what happened, what to fix | `openai/gpt-6-luna` on the flex tier | a cheap chat model, half price on flex | any chat model that takes a JSON schema |
 
 ### Using another analysis model
@@ -164,12 +164,18 @@ OpenRouter's decisions endpoint, and asks six questions: worth a closer look,
 and one per category (blocked by price, UX friction, bug, confusion, unexpected
 use). A session is kept above 0.5, and you get a number to sort by.
 
-The default is TypeSafe's jev (`typesafe/jev-1.13`). **Any other decision model on the same endpoint
+The default is TypeSafe's jev (`typesafe/jev-1.14`). **Any other decision model on the same endpoint
 works by changing one value**:
 
 ```json
-{ "triageModel": "typesafe/jev-1.14" }
+{ "triageModel": "typesafe/jev-1.13" }
 ```
+
+`node test/eval-models.mjs` (paid, about 0.001 $ a model, never run by `npm test`) compares decision models on ten
+labelled timelines (`test/eval-cases.mjs`) at the 0.5 threshold. On 2026-11-29, twice: 1.14 kept or dropped 9 of 10
+right, 1.13 8 of 10. The one verdict that changed went the right way (a person lost in the settings, worth 0.37 on
+1.13 and 0.60 on 1.14), and both still drop a session where the product is used for something unexpected
+(`used-as-glossary`, 0.23 and 0.49).
 
 A chat model with a strict JSON schema (`lib/llm.mjs`) works too, and is the only kind that also names the key lines of
 each session.
