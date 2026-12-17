@@ -2,8 +2,8 @@
 // labelled (test/eval-cases.mjs). Paid and networked, so it is not a test:
 // `npm test` never runs it (its name does not end in .test.mjs).
 //
-//   OPENROUTER_API_KEY=... node test/eval-models.mjs                       # typesafe/jev-1.13 and typesafe/jev-1.14
-//   OPENROUTER_API_KEY=... node test/eval-models.mjs typesafe/jev-1.14     # one model
+//   OPENROUTER_API_KEY=... node test/eval-models.mjs                       # typesafe/jev-1.14 and typesafe/jev-1.16
+//   OPENROUTER_API_KEY=... node test/eval-models.mjs typesafe/jev-1.16     # one model
 //
 // About 0.001 $ per model. Exits 1 when a model keeps a smooth session or drops
 // one worth reading. The category is reported, not graded: it only names the
@@ -17,7 +17,7 @@ if (!process.env.OPENROUTER_API_KEY) {
   console.error("Set OPENROUTER_API_KEY.");
   process.exit(2);
 }
-const models = process.argv.slice(2).length ? process.argv.slice(2) : ["typesafe/jev-1.13", "typesafe/jev-1.14"];
+const models = process.argv.slice(2).length ? process.argv.slice(2) : ["typesafe/jev-1.14", "typesafe/jev-1.16"];
 const complete = createDecisionCompleter();
 const kept = {};
 let failed = false;
