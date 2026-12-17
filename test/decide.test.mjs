@@ -56,6 +56,7 @@ describe("decision model triage", () => {
   test("recognises decision models by id, and passes other decision models through", async () => {
     assert.ok(isDecisionModel("typesafe/jev-1.13"));
     assert.ok(isDecisionModel("typesafe/jev-1.14"));
+    assert.ok(isDecisionModel("typesafe/jev-1.16"));
     assert.ok(isDecisionModel("vendor/custom-decide"));
     assert.ok(isDecisionModel("vendor/custom-decide:free"));
     assert.ok(!isDecisionModel("inception/mercury-2.5"));
