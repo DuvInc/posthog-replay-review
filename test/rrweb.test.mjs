@@ -36,6 +36,16 @@ describe("digest", () => {
     assert.equal(all[i + 1], "screen: no visible change after the click");
   });
 
+  test("a menu shown by CSS alone is said to open, then to close", () => {
+    const button = { type: 2, id: 3, tagName: "button", attributes: { "aria-label": "Language", "aria-expanded": "false" }, childNodes: [] };
+    const page = { type: 0, id: 1, childNodes: [{ type: 2, id: 2, tagName: "body", attributes: {}, childNodes: [button] }] };
+    const click = (t) => ({ type: 3, timestamp: t, data: { source: 2, type: 2, id: 3 } });
+    const expanded = (t, value) => ({ type: 3, timestamp: t, data: { source: 0, attributes: [{ id: 3, attributes: { "aria-expanded": value } }], adds: [], removes: [], texts: [] } });
+    const events = [{ type: 2, timestamp: 0, data: { node: page } }, click(5000), expanded(5001, "true"), click(9000), expanded(9001, "false"), click(13_000)];
+    assert.deepEqual(digest(events).filter((l) => l.kind === "screen").map((l) => l.text),
+      ["a menu or panel opened", "a menu or panel closed", "no visible change after the click"]);
+  });
+
   test("typing is reported by field and length, never content", () => {
     assert.ok(lines().includes('type: typed in input "placeholder: Workspace name" (7 chars, masked)'));
     assert.ok(!lines().some((l) => l.includes("*****")));

@@ -70,6 +70,7 @@ node bin/replays.mjs analyze --dry-run     # free
    focus counts. Recorders do not reliably send rrweb's `userTriggered`.
 6. **Only action controls can be "no visible change".** A tap in a text field
    changing nothing is normal; flagging it buried real dead buttons under noise.
+   A menu shown by CSS adds no text: its `aria-expanded` or `open` says it opened.
 7. **PostHog is read in ranges of 20 blobs** and its 429 waits are honoured.
    One request per blob hit the 1,200-an-hour cap with 16 to 27 minute waits.
 8. **Triage defaults to a decision model** (`lib/decide.mjs`, jev 1.13; Mercury Decide on the same endpoint). A chat
